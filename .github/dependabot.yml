@@ -42,18 +42,23 @@ updates:
       semver-major-days: 21
     # .NET majors come with the next runtime, and I move to it on purpose, not
     # one package at a time. Remove this when I move to the next .NET.
+    # dotnet-ef is the EF Core tool in the tool manifest, so it moves with EF Core.
     ignore:
       - dependency-name: "Microsoft.*"
         update-types: ["version-update:semver-major"]
       - dependency-name: "System.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "dotnet-ef"
         update-types: ["version-update:semver-major"]
     groups:
       dotnet-runtime:
         patterns:
           - "Microsoft.AspNetCore.*"
           - "Microsoft.EntityFrameworkCore*"
+          - "dotnet-ef"
           - "Microsoft.Extensions.*"
           - "Microsoft.NET.*"
+          - "Microsoft.NETCore.*"
           - "System.*"
         update-types: [minor, patch]
       nuget-minor-patch:
@@ -61,8 +66,10 @@ updates:
         exclude-patterns:
           - "Microsoft.AspNetCore.*"
           - "Microsoft.EntityFrameworkCore*"
+          - "dotnet-ef"
           - "Microsoft.Extensions.*"
           - "Microsoft.NET.*"
+          - "Microsoft.NETCore.*"
           - "System.*"
         update-types: [minor, patch]
 
