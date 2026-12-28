@@ -64,6 +64,9 @@ export function FirstRunDialog({ open, onSaveFocus, onDone, onDismiss }: Props) 
   useEffect(() => {
     if (!open) return
     let canceled = false
+    // The dialog stays mounted while closed, so what the last visit left behind goes first.
+    setDraft(DEFAULT_DRAFT)
+    setError(null)
     setScopeLoaded(false)
     setChosen(false)
     setKommuner(undefined)
@@ -155,6 +158,7 @@ export function FirstRunDialog({ open, onSaveFocus, onDone, onDismiss }: Props) 
           }}
           kommuner={kommuner}
           placeholder={chosen ? undefined : t('coverage.chooseFylke')}
+          disabled={!scopeLoaded}
         />
 
         <fieldset className="m-0 flex min-w-0 flex-col border-0 p-0">

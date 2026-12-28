@@ -21,6 +21,8 @@ interface Props {
   /** Shown as the select's value until a region is chosen. All of Norway is the empty value
    * and the widest scope, so a dialog asking for a first choice must not open on it. */
   placeholder?: string
+  /** Locks the select while the saved scope loads, so its arrival cannot replace a pick. */
+  disabled?: boolean
 }
 
 const UNCHOSEN = 'unchosen'
@@ -33,7 +35,14 @@ const FYLKE_OPTIONS = [...FYLKER.entries()]
  * below the cascade with a remove button each. Switching fylke moves the current selection
  * there rather than dropping it, so the cascade can build a multi-fylke scope one fylke at a
  * time and a save never narrows what it did not show. */
-export function CoverageFields({ idPrefix, draft, onChange, kommuner, placeholder }: Props) {
+export function CoverageFields({
+  idPrefix,
+  draft,
+  onChange,
+  kommuner,
+  placeholder,
+  disabled,
+}: Props) {
   const t = useT()
   const options = kommuner ? kommunerInFylke(kommuner, draft.fylke) : []
   const loading = kommuner === undefined
@@ -58,6 +67,7 @@ export function CoverageFields({ idPrefix, draft, onChange, kommuner, placeholde
           id={`${idPrefix}-fylke`}
           size="touch"
           className="w-full md:w-72"
+          disabled={disabled}
           value={placeholder ? UNCHOSEN : draft.fylke}
           onChange={(event) => onChange(switchFylke(draft, event.target.value, kommuner ?? null))}
         >
