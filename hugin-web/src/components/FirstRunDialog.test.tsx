@@ -32,6 +32,8 @@ const innlandetConfig = {
 function fakeServer(
   opts: {
     put?: 'ok' | 'fail'
+    /** The scope answers only once this resolves. */
+    scopeAfter?: Promise<void>
     kommunerDown?: boolean
     kommunerPending?: boolean
     scopePending?: boolean
@@ -47,7 +49,8 @@ function fakeServer(
     if (url === '/api/config/discovery' && method === 'GET') {
       if (opts.scopePending) return new Promise<Response>(() => {})
       if (opts.scopeDown) return Promise.resolve(jsonResponse({ title: 'Nede' }, 500))
-      return Promise.resolve(jsonResponse(opts.scope ?? innlandetConfig))
+      const answer = () => jsonResponse(opts.scope ?? innlandetConfig)
+      return opts.scopeAfter ? opts.scopeAfter.then(answer) : Promise.resolve(answer())
     }
     if (url === '/api/kommuner') {
       if (opts.kommunerPending) return new Promise<Response>(() => {})
@@ -232,6 +235,52 @@ describe('FirstRunDialog v2', () => {
     await screen.findByLabelText('Fylke')
 
     expect(screen.getByRole('button', { name: 'Start' })).toBeDisabled()
+  })
+
+  it('a region cannot be picked before the saved scope arrives, so the scope never overwrites a pick', async () => {
+    let answerScope = () => {}
+    const scopeAfter = new Promise<void>((resolve) => {
+      answerScope = resolve
+    })
+    fakeServer({ scopeAfter })
+    const user = userEvent.setup()
+    render(
+      <TestQueryProvider>
+        <FirstRunDialog open onSaveFocus={() => {}} onDone={() => {}} onDismiss={() => {}} />
+      </TestQueryProvider>
+    )
+    const select = await screen.findByLabelText('Fylke')
+    expect(select).toBeDisabled()
+
+    answerScope()
+
+    await waitFor(() => expect(select).toBeEnabled())
+    expect(select).toHaveValue('34')
+    await user.selectOptions(select, 'Vestfold')
+    expect(select).toHaveValue('39')
+  })
+
+  it('reopens clean: no old save error and no old region while the scope loads', async () => {
+    fakeServer({ put: 'fail' })
+    const user = userEvent.setup()
+    const dialog = (open: boolean) => (
+      <TestQueryProvider>
+        <FirstRunDialog open={open} onSaveFocus={() => {}} onDone={() => {}} onDismiss={() => {}} />
+      </TestQueryProvider>
+    )
+    const { rerender } = render(dialog(true))
+    await screen.findByRole('group', { name: 'Kommuner i Innlandet' })
+    await user.click(screen.getByRole('button', { name: 'Start' }))
+    await screen.findByRole('alert')
+
+    rerender(dialog(false))
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+    fakeServer({ scopePending: true })
+    rerender(dialog(true))
+
+    await screen.findByLabelText('Fylke')
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(screen.queryByRole('group', { name: /Kommuner i/ })).not.toBeInTheDocument()
   })
 
   it('opens on a placeholder after a reset: all of Norway is never preselected', async () => {
