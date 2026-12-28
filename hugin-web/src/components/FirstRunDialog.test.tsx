@@ -32,6 +32,8 @@ const innlandetConfig = {
 function fakeServer(
   opts: {
     put?: 'ok' | 'fail'
+    /** The PUT answers only once this resolves. */
+    putAfter?: Promise<void>
     /** The scope answers only once this resolves. */
     scopeAfter?: Promise<void>
     kommunerDown?: boolean
@@ -59,9 +61,11 @@ function fakeServer(
         : Promise.resolve(jsonResponse(kommuner))
     }
     if (url === '/api/config/discovery' && method === 'PUT') {
-      return opts.put === 'fail'
-        ? Promise.resolve(jsonResponse({ title: 'Kunne ikke skrive hugin.json' }, 500))
-        : Promise.resolve(jsonResponse(innlandetConfig))
+      const answer = () =>
+        opts.put === 'fail'
+          ? jsonResponse({ title: 'Kunne ikke skrive hugin.json' }, 500)
+          : jsonResponse(innlandetConfig)
+      return opts.putAfter ? opts.putAfter.then(answer) : Promise.resolve(answer())
     }
     if (url === '/api/sync' && method === 'POST')
       return Promise.resolve(new Response(null, { status: 202 }))
@@ -260,7 +264,7 @@ describe('FirstRunDialog v2', () => {
     expect(select).toHaveValue('39')
   })
 
-  it('reopens clean: no old save error and no old region while the scope loads', async () => {
+  it('reopens clean: no old save error, region or category while the scope loads', async () => {
     fakeServer({ put: 'fail' })
     const user = userEvent.setup()
     const dialog = (open: boolean) => (
@@ -270,6 +274,7 @@ describe('FirstRunDialog v2', () => {
     )
     const { rerender } = render(dialog(true))
     await screen.findByRole('group', { name: 'Kommuner i Innlandet' })
+    await user.click(screen.getByRole('checkbox', { name: 'Utvikling' }))
     await user.click(screen.getByRole('button', { name: 'Start' }))
     await screen.findByRole('alert')
 
@@ -281,7 +286,41 @@ describe('FirstRunDialog v2', () => {
     await screen.findByLabelText('Fylke')
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
     expect(screen.queryByRole('group', { name: /Kommuner i/ })).not.toBeInTheDocument()
+    expect(screen.getByRole('checkbox', { name: 'Utvikling' })).not.toBeChecked()
   })
+
+  it.each(['ok', 'fail'] as const)(
+    'a save from an earlier visit (%s) leaves a reopened dialog alone',
+    async (put) => {
+      let answerPut = () => {}
+      const putAfter = new Promise<void>((resolve) => {
+        answerPut = resolve
+      })
+      fakeServer({ put, putAfter })
+      const user = userEvent.setup()
+      const onDone = vi.fn()
+      const dialog = (open: boolean) => (
+        <TestQueryProvider>
+          <FirstRunDialog open={open} onSaveFocus={() => {}} onDone={onDone} onDismiss={() => {}} />
+        </TestQueryProvider>
+      )
+      const { rerender } = render(dialog(true))
+      await screen.findByRole('group', { name: 'Kommuner i Innlandet' })
+      await user.click(screen.getByRole('button', { name: 'Start' }))
+      rerender(dialog(false))
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+      rerender(dialog(true))
+      await screen.findByRole('group', { name: 'Kommuner i Innlandet' })
+      expect(screen.getByRole('button', { name: 'Start' })).toBeDisabled()
+
+      answerPut()
+
+      // Start unlocks when the old save has settled, so everything it does has happened.
+      await waitFor(() => expect(screen.getByRole('button', { name: 'Start' })).toBeEnabled())
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+      expect(onDone).not.toHaveBeenCalled()
+    }
+  )
 
   it('opens on a placeholder after a reset: all of Norway is never preselected', async () => {
     // An empty scope reads as all of Norway in the draft, the slowest sync there is; Start on

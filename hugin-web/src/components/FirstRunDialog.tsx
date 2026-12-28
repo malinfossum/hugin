@@ -56,6 +56,8 @@ export function FirstRunDialog({ open, onSaveFocus, onDone, onDismiss }: Props) 
   const [categories, setCategories] = useState<string[]>([])
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
+  // Counts openings, so a save that outlives its visit can tell the dialog was reopened.
+  const visitRef = useRef(0)
 
   // Load the current server scope + the kommune list each time the dialog opens. Both are
   // best-effort: no scope → the person picks one, no kommune list → fylke granularity only.
@@ -64,8 +66,10 @@ export function FirstRunDialog({ open, onSaveFocus, onDone, onDismiss }: Props) 
   useEffect(() => {
     if (!open) return
     let canceled = false
+    visitRef.current += 1
     // The dialog stays mounted while closed, so what the last visit left behind goes first.
     setDraft(DEFAULT_DRAFT)
+    setCategories([])
     setError(null)
     setScopeLoaded(false)
     setChosen(false)
@@ -107,6 +111,7 @@ export function FirstRunDialog({ open, onSaveFocus, onDone, onDismiss }: Props) 
 
   const handleStart = async () => {
     if (kommuner === undefined) return
+    const visit = visitRef.current
     setSaving(true)
     setError(null)
     const chosen = effectiveDraft(draft, kommuner)
@@ -118,16 +123,19 @@ export function FirstRunDialog({ open, onSaveFocus, onDone, onDismiss }: Props) 
       // The lens still works without the server scope, for this session only, so the dialog
       // comes back next launch; show the error, keep Start as retry.
       onSaveFocus(focus, { persist: false })
-      setError(
-        t('coverage.saveFailed', { error: err instanceof ApiError ? err.message : String(err) })
-      )
+      if (visit === visitRef.current) {
+        setError(
+          t('coverage.saveFailed', { error: err instanceof ApiError ? err.message : String(err) })
+        )
+      }
       setSaving(false)
       return
     }
     onSaveFocus(focus, { persist: true })
     await api.post('/api/sync').catch(() => {}) // SyncHeader shows progress; a 409 just means it already runs
     setSaving(false)
-    onDone()
+    // Done closes the dialog, which would throw away a choice being made in a later visit.
+    if (visit === visitRef.current) onDone()
   }
 
   return (
