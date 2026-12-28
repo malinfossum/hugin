@@ -8,7 +8,7 @@
 /* Hugin's theme switch writes data-theme on <html> (see index.html), not a .dark class. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* The topographic sheet (DESIGN.md): paper, ink and four map colours, one job each. Contour is
+/* The topographic sheet (DESIGN.md): paper, ink and four map colors, one job each. Contour is
    time and map lettering, forest is new, lake is applied (and focus/selection), rust is closing
    within 7 days, danger is errors and what cannot be undone. Dark is the same sheet at night. */
 :root {
@@ -76,7 +76,7 @@
   --color-input: var(--rule-strong);
   --color-ring: var(--lake);
 
-  /* The map colours and the third ink step. Color is never the only signal. */
+  /* The map colors and the third ink step. Color is never the only signal. */
   --color-ink-tertiary: var(--ink-tertiary);
   --color-contour: var(--contour);
   --color-forest: var(--forest);

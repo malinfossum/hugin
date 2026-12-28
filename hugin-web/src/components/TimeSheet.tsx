@@ -17,7 +17,7 @@ export function ScaleBand({ x, width, filled }: { x: number; width: number; fill
 }
 
 /** A lifeline's future, from today to its frist, and the tick at the frist. Closing is heavier as
- * well as rust: rust and contour are too close in lightness to tell apart by colour alone. */
+ * well as rust: rust and contour are too close in lightness to tell apart by color alone. */
 export function LifelineFuture({
   from,
   to,
@@ -54,7 +54,7 @@ export function LifelineFuture({
 }
 
 /** Below md, today's line and the seen line run through each lifeline's own box, so a label they
- * can cross sits on a chip of the surface colour and the line stops behind the text. A ring, not
+ * can cross sits on a chip of the surface color and the line stops behind the text. A ring, not
  * padding, so the text stays where it was. From md the shared overlay draws the marks and the
  * label is left bare: a chip there would cut a box out of the seen wash. Full class strings, so
  * Tailwind finds them. */

@@ -16,7 +16,7 @@ import { toast } from './ui/toast'
  * every render. */
 const NO_REGIONS: Region[] = []
 
-/** The Visningsfilter card (spec v3.6 B3): the per-browser render lens. The chips summarise it,
+/** The Visningsfilter card (spec v3.6 B3): the per-browser render lens. The chips summarize it,
  * ✕ applies at once, «Velg områder …» opens the picker, which works on a draft (Bruk/Avbryt).
  * This section reads the (shared, cached) kommune list and hands it to both the chips (as a name
  * map) and the dialog. A failed fetch means numbers in the chips and fylke-only ticking in the dialog. */

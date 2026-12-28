@@ -167,7 +167,7 @@ public sealed class BootSyncTests
 
     /// <summary>Important 1 fix: seeder + copy-back run in their own try in SyncRunner, so a
     /// throw from the sync scope itself must not also cost the demo its persisted snapshot,
-    /// and must not be mislabelled as coming from the seeder/copy step. IKommuneRepository's
+    /// and must not be mislabeled as coming from the seeder/copy step. IKommuneRepository's
     /// GetAllAsync is the one unguarded call inside SyncService.SyncAsync (used to build the
     /// scope before either source runs), so swapping it for one that throws reproduces exactly
     /// the "sync throws" scenario without touching SyncService itself.</summary>
