@@ -260,7 +260,7 @@ describe('FirstRunDialog v2', () => {
     expect(select).toHaveValue('39')
   })
 
-  it('reopens clean: no old save error, region or category while the scope loads', async () => {
+  it('reopens clean: no old save error and no old region while the scope loads', async () => {
     fakeServer({ put: 'fail' })
     const user = userEvent.setup()
     const dialog = (open: boolean) => (
@@ -270,7 +270,6 @@ describe('FirstRunDialog v2', () => {
     )
     const { rerender } = render(dialog(true))
     await screen.findByRole('group', { name: 'Kommuner i Innlandet' })
-    await user.click(screen.getByRole('checkbox', { name: 'Utvikling' }))
     await user.click(screen.getByRole('button', { name: 'Start' }))
     await screen.findByRole('alert')
 
@@ -282,7 +281,6 @@ describe('FirstRunDialog v2', () => {
     await screen.findByLabelText('Fylke')
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
     expect(screen.queryByRole('group', { name: /Kommuner i/ })).not.toBeInTheDocument()
-    expect(screen.getByRole('checkbox', { name: 'Utvikling' })).not.toBeChecked()
   })
 
   it('opens on a placeholder after a reset: all of Norway is never preselected', async () => {

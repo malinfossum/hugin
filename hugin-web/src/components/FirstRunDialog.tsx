@@ -66,7 +66,6 @@ export function FirstRunDialog({ open, onSaveFocus, onDone, onDismiss }: Props) 
     let canceled = false
     // The dialog stays mounted while closed, so what the last visit left behind goes first.
     setDraft(DEFAULT_DRAFT)
-    setCategories([])
     setError(null)
     setScopeLoaded(false)
     setChosen(false)
