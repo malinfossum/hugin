@@ -94,7 +94,7 @@ describe('RegionChips', () => {
     expect(screen.getByRole('listitem')).not.toHaveAttribute('title')
   })
 
-  it('renders no ✕ without onRemove, and a labelled ✕ per chip with it', () => {
+  it('renders no ✕ without onRemove, and a labeled ✕ per chip with it', () => {
     const { rerender } = render(<RegionChips regions={[{ fylke: '34', kommuner: [] }]} />)
     expect(screen.queryByRole('button')).not.toBeInTheDocument()
 

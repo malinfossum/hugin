@@ -63,7 +63,7 @@ export function FirstRunDialog({ open, onSaveFocus, onDone, onDismiss }: Props) 
   // cascade cannot tell "no list" from "not yet".
   useEffect(() => {
     if (!open) return
-    let cancelled = false
+    let canceled = false
     setScopeLoaded(false)
     setChosen(false)
     setKommuner(undefined)
@@ -71,7 +71,7 @@ export function FirstRunDialog({ open, onSaveFocus, onDone, onDismiss }: Props) 
     queryClient
       .fetchQuery({ ...discoveryQuery(), staleTime: 0 })
       .then((config) => {
-        if (cancelled) return
+        if (canceled) return
         setDraft(fromDiscoveryConfig(config))
         setChosen(
           config.allOfNorway || config.municipalities.length > 0 || config.fylker.length > 0
@@ -79,18 +79,18 @@ export function FirstRunDialog({ open, onSaveFocus, onDone, onDismiss }: Props) 
       })
       .catch(() => {})
       .finally(() => {
-        if (!cancelled) setScopeLoaded(true)
+        if (!canceled) setScopeLoaded(true)
       })
     queryClient
       .fetchQuery(kommunerQuery())
       .then((list) => {
-        if (!cancelled) setKommuner(list)
+        if (!canceled) setKommuner(list)
       })
       .catch(() => {
-        if (!cancelled) setKommuner(null)
+        if (!canceled) setKommuner(null)
       })
     return () => {
-      cancelled = true
+      canceled = true
     }
   }, [open, queryClient])
 

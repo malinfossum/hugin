@@ -28,7 +28,7 @@ describe('CoverageFields', () => {
     expect(screen.queryByRole('group')).not.toBeInTheDocument()
   })
 
-  it('reveals the fylke’s kommuner as a labelled checkbox group and toggles them', async () => {
+  it('reveals the fylke’s kommuner as a labeled checkbox group and toggles them', async () => {
     const user = userEvent.setup()
     const onChange = vi.fn()
     render(

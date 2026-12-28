@@ -51,8 +51,8 @@ export function RegionChips({ regions, kommuneNames, onRemove, fallbackFocusRef 
   }, [regions])
 
   const remove = (index: number) => {
-    const neighbour = regions[index + 1] ?? regions[index - 1]
-    pendingFocus.current = neighbour ? neighbour.fylke : null
+    const neighbor = regions[index + 1] ?? regions[index - 1]
+    pendingFocus.current = neighbor ? neighbor.fylke : null
     onRemove?.(regions[index].fylke)
   }
 
