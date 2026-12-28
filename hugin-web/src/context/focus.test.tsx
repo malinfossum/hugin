@@ -52,7 +52,7 @@ describe('storage round-trip (v2)', () => {
     expect(stored()).toEqual({ v: 2, regions: [{ fylke: '34', kommuner: [] }], categories: [] })
   })
 
-  it('saveFocus normalises: regions by fylke, kommuner by number, deduped', () => {
+  it('saveFocus normalizes: regions by fylke, kommuner by number, deduped', () => {
     saveFocus({
       regions: [
         { fylke: '39', kommuner: [] },
@@ -138,7 +138,7 @@ describe('loadFocus validation (v2)', () => {
     expect(loadFocus()).toEqual({ regions: [{ fylke: '34', kommuner: ['3499'] }], categories: [] })
   })
 
-  it('normalises a hand-edited v2 record on read', () => {
+  it('normalizes a hand-edited v2 record on read', () => {
     store({
       v: 2,
       regions: [
@@ -262,7 +262,7 @@ describe('FocusProvider / useFocus', () => {
     expect(result.current.focus).toBeNull()
   })
 
-  it('setFocus persists to localStorage and updates context state, normalised', () => {
+  it('setFocus persists to localStorage and updates context state, normalized', () => {
     const { result } = renderHook(() => useFocus(), { wrapper: FocusProvider })
 
     act(() => {

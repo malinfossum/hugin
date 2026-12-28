@@ -512,7 +512,7 @@ describe('SyncHeader: Mark as seen', () => {
     expect(screen.queryByText('Kunne ikke merke som sett.')).not.toBeInTheDocument()
   })
 
-  it('POSTs nothing when the popover is cancelled', async () => {
+  it('POSTs nothing when the popover is canceled', async () => {
     const user = userEvent.setup()
     const fetchMock = seenServer(() => newDto())
     renderSeen(fetchMock)

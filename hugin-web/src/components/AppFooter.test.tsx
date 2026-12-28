@@ -67,7 +67,7 @@ describe('AppFooter', () => {
     )
   })
 
-  it('links the repo and the bokmål NLOD licence in a new tab without a referrer', async () => {
+  it('links the repo and the bokmål NLOD license in a new tab without a referrer', async () => {
     renderFooter('ok')
 
     const github = screen.getByRole('link', { name: 'GitHub' })
@@ -81,7 +81,7 @@ describe('AppFooter', () => {
     await screen.findByText('Hugin v3.10.0')
   })
 
-  it('reads in English with the English licence page', async () => {
+  it('reads in English with the English license page', async () => {
     window.localStorage.setItem('hugin-lang', 'en')
     renderFooter('ok')
 

@@ -132,11 +132,11 @@ export function AppShell() {
   // nothing is written to the visitor's storage that a Settings reset would have to undo.
   useEffect(() => {
     if (!readOnly || focus !== null) return
-    let cancelled = false
+    let canceled = false
     queryClient
       .fetchQuery(discoveryQuery())
       .then((config) => {
-        if (cancelled) return
+        if (canceled) return
         setFocus(toFocusSeed(fromDiscoveryConfig(config), [...KNOWN_CATEGORIES]), {
           persist: false,
         })
@@ -145,7 +145,7 @@ export function AppShell() {
         /* no lens: every filter fails open, the demo still shows everything */
       })
     return () => {
-      cancelled = true
+      canceled = true
     }
   }, [readOnly, focus, setFocus, queryClient])
 

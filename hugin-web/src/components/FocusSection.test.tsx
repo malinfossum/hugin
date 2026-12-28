@@ -547,7 +547,7 @@ describe('FocusSection', () => {
     })
   })
 
-  it('cancelling the full-backfill dialog posts nothing', async () => {
+  it('canceling the full-backfill dialog posts nothing', async () => {
     const calls = fakeServer({ focus: { naeringskoder: ['62'], keywords: [] } })
 
     renderSection()
