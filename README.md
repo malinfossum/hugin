@@ -4,14 +4,14 @@
 
 Hugin is a job radar for the Norwegian developer job market: it **watches public registries** for new companies and job ads in your region and **tracks your outreach pipeline**, from the command line or a local web dashboard.
 
+Named after Odin's raven of thought, who flies out each morning and returns with tidings. His sibling Munin remembers.
+
 **[Try the demo](https://hugin-demo.azurewebsites.net):** read-only, with real job ads and companies for Innlandet and an example pipeline of fictional firms. No personal data, no tracking. It runs on a free tier, so the first visit after idle takes a few seconds.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/screenshot-light.png">
   <img alt="Hugin's dashboard: what is new since the last visit, two ads that need action and a timeline of deadlines. All companies and ads shown are fictional." src="docs/assets/screenshot-dark.png">
 </picture>
-
-Named after Odin's raven of thought, who flies out each morning and returns with tidings. His sibling Munin remembers.
 
 ---
 
@@ -34,11 +34,11 @@ Your pipeline holds your own outreach history. It stays in `hugin.db` beside the
 
 **On the command line:**
 
-```bash
-hugin sync    # fetch companies and ads
-hugin new     # show what is new since your last review
-hugin list    # show your pipeline
-```
+| Command | What it does |
+|---------|--------------|
+| `hugin sync` | Fetches companies and ads |
+| `hugin new` | Shows what is new since your last review |
+| `hugin list` | Shows your pipeline |
 
 Every command and option, the localhost API and all `hugin.json` fields: [docs/reference.md](docs/reference.md)
 
