@@ -1,18 +1,29 @@
 # Hugin reference
 
-The details behind the [README](../README.md): the dashboard, host flags, the CLI first run, the localhost API and every `hugin.json` field.
+The details behind the [README](../README.md): the CLI, the dashboard, host flags, the localhost API and every `hugin.json` field. Building from source is in [development.md](development.md).
+
+## CLI
+
+| Command | What it does |
+|---|---|
+| `hugin sync [--full]` | Pulls companies from Brreg and ads from NAV. `--full` walks the whole feed history from the oldest page. Run it once after setup and again after widening keywords; interrupted runs resume |
+| `hugin new [--seen]` | Everything first seen since the last review; `--seen` advances the mark |
+| `hugin track <orgnr> <status>` | Sets pipeline status: `active`, `applied`, `answered`. Options: `--why`, `--note`, `--svar` |
+| `hugin untrack <orgnr>` | Removes one pipeline row and clears manual ad links to it. The company stays. Cannot be undone. The printout lists what was removed |
+| `hugin list [--status <s>]` | Shows the pipeline; `--companies` / `--ads` (each with `--kommune <nr>`) browse the synced inventory |
+| `hugin export` | Writes data to stdout. `--format md\|txt\|json`, `--scope new\|category\|all` (`category` needs `--category <navn>`), `--include-active` |
+
+### First run
+
+A fresh install has no coverage until it is chosen. Choose it in the dashboard, or by hand under `municipalities` in `hugin.json`; `hugin sync` prints how before it exits. The first sync then sets a baseline, so `hugin new` starts empty rather than listing the whole register. Browse that initial inventory with `hugin list --companies`. `--config <path>` works here too; the database is created next to the config.
 
 ## Web dashboard
 
 Browse active ads, the company inventory (one row per company, branches as tabs on the detail page), and the Applications view; track outreach through `Watching` → `Applied` → `Answered` (the CLI value is still `active`; a `Watching` entry whose ads have all expired moves to `Expired` on its own, and back when a new ad appears), star the ones you want to apply to, link an ad by hand to the company you track when the registry chain does not join them, and download a data extract (`.md`/`.txt`/`.json`). Settings manages the link-out Sources; language (English/bokmål) and dark/light theme are the two toggles in the top bar. Both default from your browser and remember your choice. Every view is a real URL, so back/forward, reload, and deep links work. The display filter (Settings → Visningsfilter) is a per-browser lens over what the dashboard and the company list show: any number of fylker, each whole or narrowed to chosen kommuner, plus NAV categories. It is edited in Settings only; the company list shows the current choice and links there.
 
-`--port` picks the port (default `5111`), `--config <path>` points at a different `hugin.json`, `--no-browser` skips the launch. For development, run `dotnet run --project Hugin.Api` and `cd hugin-web && npm run dev` side by side.
+`--port` picks the port (default `5111`), `--config <path>` points at a different `hugin.json`, `--no-browser` skips the launch.
 
 `--public --state <dir>` runs the **hosted demo mode**: all interfaces, every write refused, config and seed file read from `<dir>`, database snapshot persisted there after each sync. It is for the demo server only. Never run it on a machine holding a real pipeline. It serves everything in the state dir to anyone who reaches the port.
-
-## CLI first run
-
-A fresh install has no coverage until it is chosen. Choose it in the dashboard, or by hand under `municipalities` in `hugin.json`; `hugin sync` prints how before it exits. The first sync then sets a baseline, so `hugin new` starts empty rather than listing the whole register. Browse that initial inventory with `hugin list --companies`. `--config <path>` works here too; the database is created next to the config.
 
 ## The localhost API as a machine interface
 
