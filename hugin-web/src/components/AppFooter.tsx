@@ -4,8 +4,8 @@ import { useLang, useT } from '../i18n'
 import { REPO_URL } from '../lib/links'
 import { statusQuery } from '../lib/queries'
 
-/** NLOD 2.0 in the reader's language (both checked 2026-10-02). Brreg names NLOD as its licence
- * and NLOD asks for a source credit; NAV names no licence, so the licence sits on the Brreg half
+/** NLOD 2.0 in the reader's language (both checked 2026-10-02). Brreg names NLOD as its license
+ * and NLOD asks for a source credit; NAV names no license, so the license sits on the Brreg half
  * only (spec v3.8 B2). */
 /** DESIGN.md links: ink, a strong-hairline underline at rest that turns currentColor on hover. */
 const LINK =
@@ -25,7 +25,7 @@ export function AppFooter() {
   const { data: status } = useQuery(statusQuery())
 
   return (
-    // Muted, small and centred. Small text does not mean small targets: each link's hit box is
+    // Muted, small and centered. Small text does not mean small targets: each link's hit box is
     // 44 px tall. The GitHub link takes that height as the row's; NLOD sits in running text.
     <footer className="border-t border-border font-sans text-small text-muted-foreground">
       <p className="mx-auto flex max-w-sheet flex-wrap items-center justify-center gap-x-3 px-4.5 text-center md:px-12">

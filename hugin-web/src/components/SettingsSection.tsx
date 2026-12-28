@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 interface Props {
-  /** The heading's id; the section is labelled by it. */
+  /** The heading's id; the section is labeled by it. */
   headingId: string
   title: string
   hint?: ReactNode

@@ -36,11 +36,11 @@ Hugin is a job radar for the Norwegian developer job market. It does the morning
 - Expired ads are never shown as active (NAV's API terms require removing inactive ads); the demo filters closed ads out entirely.
 - Norwegian domain terms stay as they are in the UI: fylke, kommune, NAV, Brreg, Visningsfilter, frist.
 - Data is dense and tabular in places (company lists, deadline lists); the dashboard is used daily, not occasionally.
-- Frontend: React 19, TypeScript, Vite, TanStack Router and Query, Tailwind v4 with shadcn/ui on Base UI (migration from the workbench design system in progress).
+- Frontend: React 19, TypeScript, Vite, TanStack Router and Query, Tailwind v4 with shadcn/ui on Base UI.
 
 ## Redesign Constraints
 
-Set by the maintainer (Malin) for the 2026 redesign. Colours, fonts and layout are open; these are not:
+Set by the maintainer (Malin) for the 2026 redesign. Colors, fonts and layout are open; these are not:
 
 - Functionality and routes stay as they are. Any change to what a screen does goes to the maintainer for approval first.
 - New UI text is welcome. Every string goes in both `hugin-web/src/i18n/nb.ts` and `en.ts`, never hardcoded in a component, and each pull request lists its new texts in the description so the maintainer can review the wording there.

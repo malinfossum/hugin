@@ -2,7 +2,7 @@
 
 A summary of what Hugin is, how it works, how it is built and where it stands.
 
-**Last updated:** 28.10.2026 · **Version:** v4.0.5 · **Status:** finished and in daily use
+**Last updated:** 28.12.2026 · **Version:** v4.0.6 · **Status:** finished and in daily use
 
 ---
 
@@ -63,7 +63,7 @@ Four projects, with dependencies pointing inward only:
 The dashboard is a single-page React app talking to a JSON API in the same process: ASP.NET
 Core minimal APIs, around fifteen read endpoints and a dozen write endpoints, all over the same
 SQLite file the command line uses. The CLI and the dashboard are therefore two faces of one
-program, not two programs synchronising with each other.
+program, not two programs synchronizing with each other.
 
 **Every view is a real URL.** `/companies/912345678` can be bookmarked, reloaded and shared,
 and browser back and forward work. The routes are typed with TanStack Router, so a link to a
@@ -94,15 +94,14 @@ out closed ads entirely.
 A read-only version runs on Azure App Service:
 [hugin-demo.azurewebsites.net](https://hugin-demo.azurewebsites.net). It shows real ads and
 companies from Innlandet with an example pipeline of fictional firms, no personal data and no
-tracking. It
-is the same binary as everything else, started with a `--public` flag that refuses all writes.
+tracking. It is the same binary as everything else, started with a `--public` flag that refuses all writes.
 The first load after a period of inactivity takes a few seconds: it runs on the free tier. It
 is built mobile-first and checked from 320 px phones up to desktop.
 
 ## Status
 
-Hugin is finished at v4.0.5 and in daily use. Twenty-four tagged releases, 402 commits between
-18 August and 28 October 2026, and 1,017 tests all passing: 525 on the backend, 492 on the
+Hugin is finished at v4.0.6 and in daily use. Twenty-five tagged releases, 418 commits between
+18 August and 23 November 2026, and 1,098 tests all passing: 559 on the backend, 539 on the
 frontend. v4.0.0 was a full visual redesign by an outside contributor; the patches after it
 made every view work on narrow screens. Every version has a specification written up front, under `docs/specs/`.
 
@@ -117,15 +116,15 @@ at.
 | Why not a framework like Next? | This is a local application, not a website. A single-page React app served by the same process as the API is all it needs. |
 | Why SQLite? | One user, one file, zero setup. The database sits beside the exe and backs itself up before every migration. |
 | Why both a CLI and a web dashboard? | The command line came first and is still the fastest morning check. The dashboard is an extra host over the same core and the same database, not a rewrite. |
-| How large is the codebase? | Around 7,800 lines of C# production code (Core, Infrastructure, Console and Api, migrations included), 9,100 lines of C# tests, 9,400 lines of frontend code and 10,300 lines of frontend tests. |
+| How large is the codebase? | Around 7,900 lines of C# production code (Core, Infrastructure, Console and Api, migrations included), 9,400 lines of C# tests, 9,600 lines of frontend code and 10,600 lines of frontend tests. |
 | Does it pull from finn.no? | No. Neither finn.no nor proff.no permits scraping, so they are listed as link-outs under Sources in the app and clicked by hand. |
-| Who can use it? | Anyone. MIT licence, pre-built exes under Releases, and it asks which part of Norway to cover the first time it starts. |
+| Who can use it? | Anyone. MIT license, pre-built exes under Releases, and it asks which part of Norway to cover the first time it starts. |
 
 ## Feedback and contributions
 
 Feedback is welcome, particularly on these points:
 
-1. **The interface**: layout, hierarchy, typography and colour. Does the dashboard tell you
+1. **The interface**: layout, hierarchy, typography and color. Does the dashboard tell you
    the most important thing first? The redesign came from an outside contributor, but beyond the
    two of us few people have used it yet, so this is where more eyes are worth the most.
 2. **The information architecture**: five views: dashboard, companies, applications, export
@@ -133,7 +132,7 @@ Feedback is welcome, particularly on these points:
 3. **The architecture**: is the layering clean enough, or overcomplicated for a
    single-user application?
 
-The code is open under the MIT licence, and pull requests are welcome, especially on design.
+The code is open under the MIT license, and pull requests are welcome, especially on design.
 I hope the tool can be useful to more people than me: the market is the same for everyone
 looking for developer work in Norway, and the registries are open to all.
 

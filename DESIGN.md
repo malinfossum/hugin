@@ -167,14 +167,14 @@ components:
 
 **Creative North Star: "The Topographic Sheet"**
 
-Hugin is a map sheet, not a dashboard. The page is warm-grey paper with ink on it, and the only colours are the map's own: contour brown, forest, lake and rust, each with one job. Structure comes from hairlines and alignment, the way a printed sheet separates its parts, never from boxed panels or tiles. Time is the main axis: every open ad is drawn as a lifeline from the day it appeared to its frist, under one alternating week scale bar, with a solid today line and a dashed seen mark the user moves.
+Hugin is a map sheet, not a dashboard. The page is warm-gray paper with ink on it, and the only colors are the map's own: contour brown, forest, lake and rust, each with one job. Structure comes from hairlines and alignment, the way a printed sheet separates its parts, never from boxed panels or tiles. Time is the main axis: every open ad is drawn as a lifeline from the day it appeared to its frist, under one alternating week scale bar, with a solid today line and a dashed seen mark the user moves.
 
-Density is that of a working map: a daily tool, read in a short morning session, so rows are compact (70px), figures are tabular, and the type stays in one family at modest sizes. Emphasis comes from weight and from the map colours, not from size jumps or decoration. The dark theme is the same sheet at night: same hues, lifted in lightness and muted in chroma, never glowing.
+Density is that of a working map: a daily tool, read in a short morning session, so rows are compact (70px), figures are tabular, and the type stays in one family at modest sizes. Emphasis comes from weight and from the map colors, not from size jumps or decoration. The dark theme is the same sheet at night: same hues, lifted in lightness and muted in chroma, never glowing.
 
-The world refuses the card-grid dashboard: KPI tiles, bordered or filled content panels, filled callouts and coloured side stripes. It refuses synthesized small caps (map lettering is real uppercase, tracked) and neon-on-dark.
+The world refuses the card-grid dashboard: KPI tiles, bordered or filled content panels, filled callouts and colored side stripes. It refuses synthesized small caps (map lettering is real uppercase, tracked) and neon-on-dark.
 
 **Key Characteristics:**
-- Warm-grey paper (light) or night-map charcoal (dark), ink text, four map colours with one job each.
+- Warm-gray paper (light) or night-map charcoal (dark), ink text, four map colors with one job each.
 - Hairline rules (1px) separate everything; no content sits inside a card.
 - One content edge at 48px, a 360px title column, and a second edge where the scale bar and lifelines begin.
 - Time drawn, not listed: lifelines, a week scale bar, a today line and a movable seen mark.
@@ -183,17 +183,17 @@ The world refuses the card-grid dashboard: KPI tiles, bordered or filled content
 
 ## Colors
 
-A muted survey-map palette: neutral warm greys and ink, with four desaturated map hues that each carry exactly one meaning.
+A muted survey-map palette: neutral warm grays and ink, with four desaturated map hues that each carry exactly one meaning.
 
 ### Primary
-- **Survey Ink** (`ink` / `ink-dark`): all primary text, the today line, the primary button fill (with `paper` as its text). Ink is the system's primary action colour; there is no brand accent.
+- **Survey Ink** (`ink` / `ink-dark`): all primary text, the today line, the primary button fill (with `paper` as its text). Ink is the system's primary action color; there is no brand accent.
 
-### Secondary (the map colours: one job each)
+### Secondary (the map colors: one job each)
 - **Contour Brown** (`contour` / `contour-dark`): the map's own lettering and its time furniture. Month labels on the scale bar, kommune labels in arrivals, open (not closing, not applied) lifelines and their frist tick, the dashed seen mark and its label.
 - **Forest** (`forest` / `forest-dark`): new since the last Mark as seen. The counts in the delta headline, a new ad's past lifeline (1.5px) and filled start dot, the "New" state label, "New ad" in arrivals, a highlighted arrival. **Forest Wash** (`forest-wash`) fills only the time band between the seen mark and today.
-- **Lake** (`lake` / `lake-dark`): applied, in data (the "Applied" state label, an applied ad's future lifeline and tick). Lake is also the interaction colour: focus ring, caret, native `accent-color`, and (as `select`) the text-selection fill. It never marks anything else.
+- **Lake** (`lake` / `lake-dark`): applied, in data (the "Applied" state label, an applied ad's future lifeline and tick). Lake is also the interaction color: focus ring, caret, native `accent-color`, and (as `select`) the text-selection fill. It never marks anything else.
 - **Rust** (`rust` / `rust-dark`): closing within 7 days. The future lifeline (3px, one step heavier than the others), tick and frist figure of a closing ad, and the run-in "Needs action." lead of the needs-action sentence. `rust-wash` is defined for closing-zone use but unused on the dashboard; reach for it only for the same meaning.
-- **Danger** (`danger` / `danger-dark`): errors and actions that cannot be undone. The warning mark beside a failure sentence, and the destructive buttons of the reset section and their confirms. A crimson, a clear step in hue from rust so the two never read as one; it is not a map colour and never marks data. Clears 5.6:1 on wash in light and 6.4:1 in dark.
+- **Danger** (`danger` / `danger-dark`): errors and actions that cannot be undone. The warning mark beside a failure sentence, and the destructive buttons of the reset section and their confirms. A crimson, a clear step in hue from rust so the two never read as one; it is not a map color and never marks data. Clears 5.6:1 on wash in light and 6.4:1 in dark.
 
 ### Neutral
 - **Map Paper** (`paper`): the page. Also the hollow fill of a not-new start dot and the text on ink buttons.
@@ -207,9 +207,9 @@ A muted survey-map palette: neutral warm greys and ink, with four desaturated ma
 When the app's shadcn roles move to this world, map them: background → paper, foreground → ink, card/popover → sheet, muted/accent (hover wash) → wash, muted-foreground → ink-secondary, border → rule, input → rule-strong, ring → lake, primary → ink, primary-foreground → paper, destructive → danger.
 
 ### Named Rules
-**The One Job Rule.** Each map colour means one thing: contour is time and map lettering, forest is new, lake is applied (and the interaction layer), rust is closing within 7 days. Danger, outside the map, means an error or an action that cannot be undone. A colour that appears somewhere must mean its job there. Never use a map colour for decoration or for a second data meaning.
+**The One Job Rule.** Each map color means one thing: contour is time and map lettering, forest is new, lake is applied (and the interaction layer), rust is closing within 7 days. Danger, outside the map, means an error or an action that cannot be undone. A color that appears somewhere must mean its job there. Never use a map color for decoration or for a second data meaning.
 
-**The Never Only Colour Rule.** Every coloured state also has a word, a figure or a line style: "New", "Applied" and "Watching" as text, "3 days" in weight 600 beside a rust frist and a heavier closing line, today solid versus seen dashed, a legend under the sheet. Colour is never the only signal.
+**The Never Only Color Rule.** Every colored state also has a word, a figure or a line style: "New", "Applied" and "Watching" as text, "3 days" in weight 600 beside a rust frist and a heavier closing line, today solid versus seen dashed, a legend under the sheet. Color is never the only signal.
 
 **The Night Map Rule.** Dark is the same sheet at night: the same four hues raised in lightness and lowered in chroma, on near-neutral charcoal. No neon, no glows, no pure black.
 
@@ -218,7 +218,7 @@ When the app's shadcn roles move to this world, map them: background → paper, 
 **Display Font:** none separate; headings use Hanken Grotesk at weight 600.
 **Body Font:** Hanken Grotesk (with system-ui, sans-serif), weights 400, 500, 600, 700.
 
-**Character:** One humanist grotesk doing every job, the way a map sheet uses one lettering family at several weights. The type is quiet; the map colours and the lifelines carry the drama.
+**Character:** One humanist grotesk doing every job, the way a map sheet uses one lettering family at several weights. The type is quiet; the map colors and the lifelines carry the drama.
 
 The prototype loads Hanken Grotesk from Google Fonts; the shipped app must self-host the font files (400, 500, 600, 700, latin and latin-ext for æ, ø, å) and bundle them, because the product runs offline as a single executable. No runtime request to a font CDN.
 
@@ -243,7 +243,7 @@ Tabular figures (`font-variant-numeric: tabular-nums`) on every date, count and 
 
 ## Layout
 
-One content column, max 1320px, centred, with a 48px side edge (18px below 760px). Every section starts on that one edge; the top bar, demo line, headline, needs-action sentence, sheet, arrivals and footer all align to it.
+One content column, max 1320px, centered, with a 48px side edge (18px below 760px). Every section starts on that one edge; the top bar, demo line, headline, needs-action sentence, sheet, arrivals and footer all align to it.
 
 Inside the column the sheet uses a two-column grid: a 360px title column (280px at 760–1100px) and the time field. The left edge of the time field is the second edge: the scale bar, every lifeline, the today line and the seen mark start there, and arrivals' kommune columns start on the same line, with the arrivals heading and caption in the 360px column beside them. Below 760px the grid collapses to one column: title above, lifeline below (40px tall), the scale bar grows to 84px with its labels stacked, and the overlay marks are redrawn per row.
 
@@ -254,7 +254,7 @@ Vertical rhythm by section: 28px before the needs-action sentence, 36px before t
 
 **The Scale Bar Rule.** Time is read off one scale bar per sheet: alternating filled and hollow 4px week segments starting on Mondays (ink-secondary in light, ink-tertiary in dark), a 12px tabular date under each Monday (every other date hidden on narrow), and contour map-label month names above. Every lifeline on the sheet uses that same scale; never give rows their own scale. A company's ad history spans months or years, so its sheet reads off a bar of alternating whole months instead (the same 4px segments), with years in contour map lettering above it at each January and short month names under it while they fit (every month up to a year, every quarter up to three years, none past that).
 
-**The Lifeline Rule.** A lifeline runs from the day an ad appeared to its frist. The past (appeared to today) is a 1px ink-tertiary line, or 1.5px forest if new; it starts at a 7px dot (hollow ink-tertiary, or filled forest if new) or, if it began before the window, fades in over 40px with a "since" label in ink-secondary (it can sit on the forest wash, where ink-tertiary falls under 4.5:1). The past carries data, so it never takes a hairline tone. The future (today to frist) is 2px in the ad's one colour (contour open, lake applied) and ends in a 2×12px tick with the frist and days left beside it (flipped above the line near the right edge). A closing future is 3px rust with a 3×12px tick and its days left in weight 600: rust and contour sit too close in lightness to be told apart by hue alone. Closing beats applied: an applied ad closing within 7 days is rust.
+**The Lifeline Rule.** A lifeline runs from the day an ad appeared to its frist. The past (appeared to today) is a 1px ink-tertiary line, or 1.5px forest if new; it starts at a 7px dot (hollow ink-tertiary, or filled forest if new) or, if it began before the window, fades in over 40px with a "since" label in ink-secondary (it can sit on the forest wash, where ink-tertiary falls under 4.5:1). The past carries data, so it never takes a hairline tone. The future (today to frist) is 2px in the ad's one color (contour open, lake applied) and ends in a 2×12px tick with the frist and days left beside it (flipped above the line near the right edge). A closing future is 3px rust with a 3×12px tick and its days left in weight 600: rust and contour sit too close in lightness to be told apart by hue alone. Closing beats applied: an applied ad closing within 7 days is rust.
 
 ## Elevation & Depth
 
@@ -273,7 +273,7 @@ Mostly square: the page has no rounded containers because it has no containers. 
 ## Components
 
 ### Buttons
-Quiet, paper-toned, labelled with a 16px stroke icon and a word.
+Quiet, paper-toned, labeled with a 16px stroke icon and a word.
 - **Shape:** gently rounded (6px), 44px tall (the touch-target floor; full-width on narrow where a view says so), 16px inline padding, 8px icon gap, 15px weight 500.
 - **Default:** sheet fill, 1px strong-hairline border, ink text. Hover goes to wash.
 - **Primary:** ink fill, ink border, paper text; hover drops to 0.86 opacity. One primary per view or section: Mark as seen on the dashboard, a section's Save in Settings, Download in Export.
@@ -294,12 +294,12 @@ Row actions, the needs-action jump and similar secondary actions are underlined 
 Top bar: the 32px raven and wordmark, then text links (6px 12px, 6px radius) in ink-secondary; hover and current page get wash fill and ink, current page also weight 500. Tools (language, theme) are icon buttons at the right. A 1px hairline closes the bar. On narrow, nav moves to its own horizontally scrolling line.
 
 ### Deadline rows and row actions
-A row is a title cell (title, then a 14px subline of state label and "employer · kommune") and a lifeline cell, separated from its neighbours by a top hairline. Row actions (Watch, Link to company, Hide) sit under the subline at 13px, hidden until the row is hovered or contains focus, fading in over 150ms; on touch devices (`hover: none`) they are always visible. Hover (or a linked highlight) fills the whole row with wash, bleeding 12px left past the content edge so the title does not sit on the wash's edge. A row linked from elsewhere (needs-action, an arrival) lights the same way; the needs-action jump scrolls the row to centre and lights it for 1.8s.
+A row is a title cell (title, then a 14px subline of state label and "employer · kommune") and a lifeline cell, separated from its neighbors by a top hairline. Row actions (Watch, Link to company, Hide) sit under the subline at 13px, hidden until the row is hovered or contains focus, fading in over 150ms; on touch devices (`hover: none`) they are always visible. Hover (or a linked highlight) fills the whole row with wash, bleeding 12px left past the content edge so the title does not sit on the wash's edge. A row linked from elsewhere (needs-action, an arrival) lights the same way; the needs-action jump scrolls the row to center and lights it for 1.8s.
 
 State labels are words in weight 600: "New" in forest, "Applied" in lake, "Watching" in ink.
 
 ### Needs-action sentence
-One plain sentence between two hairlines (12px block padding, 15px), starting with a rust weight-600 run-in "Needs action." and naming the ad, its frist and days left, and why. A text action ("Show in deadlines") sits at the right. It is never a filled panel, a coloured box, an icon alert or a side-striped callout.
+One plain sentence between two hairlines (12px block padding, 15px), starting with a rust weight-600 run-in "Needs action." and naming the ad, its frist and days left, and why. A text action ("Show in deadlines") sits at the right. It is never a filled panel, a colored box, an icon alert or a side-striped callout.
 
 ### Arrivals by kommune
 Columns headed by a contour map label with the count at the right (14px, ink-secondary, tabular, normal case) over a hairline. Items are 500-weight links with a 13px ink-secondary subline; new ads lead their subline with "New ad" in forest. Empty kommune: "Nothing new" in ink-tertiary.
@@ -308,13 +308,13 @@ Columns headed by a contour map label with the count at the right (14px, ink-sec
 Sheet fill, 1px hairline border, 8px radius, 16px padding, floating-layer shadow, 310px wide (full width on narrow), anchored under its trigger. Plain sentence, then Cancel and the primary action right-aligned. Focus moves to the primary action on open; Escape, Cancel and outside click close it and return focus to the trigger.
 
 ### Mark as seen (signature interaction)
-The seen mark is a 1px dashed contour line through the whole sheet, labelled "Seen 9 Oct" under the sheet and on the scale bar; the forest wash fills the band from it to the today line. Pressing Mark as seen opens the confirm popover ("The seen mark moves to now… can't be undone."). Confirming slides the seen line to today and collapses the wash (left, width and opacity) over 700ms on `cubic-bezier(0.16, 1, 0.3, 1)`; then the headline, rows and arrivals re-render to the new state (arrivals dim to 0.45 over 600ms) and the button disables. Under `prefers-reduced-motion: reduce` the transitions are removed and the state changes at once.
+The seen mark is a 1px dashed contour line through the whole sheet, labeled "Seen 9 Oct" under the sheet and on the scale bar; the forest wash fills the band from it to the today line. Pressing Mark as seen opens the confirm popover ("The seen mark moves to now… can't be undone."). Confirming slides the seen line to today and collapses the wash (left, width and opacity) over 700ms on `cubic-bezier(0.16, 1, 0.3, 1)`; then the headline, rows and arrivals re-render to the new state (arrivals dim to 0.45 over 600ms) and the button disables. Under `prefers-reduced-motion: reduce` the transitions are removed and the state changes at once.
 
 ### Ad history sheet
 A company's ads drawn on one month scale that holds the whole history and today, with the today line through it and a legend under it. Rows follow the deadline rows: title (a link to the ad when there is one) and a subline with the state, published date and frist, so every date is also text. An open ad's past runs to today and its future in its tone, with days left beside the tick; an expired ad is drawn all past, in ink-tertiary, ending in a 1px tick, and its title drops to ink-secondary.
 
 ### Legend
-A key under each sheet, after a hairline: 20px line samples in each map colour, the wash, and the dashed seen mark, each with its meaning in 13px ink-secondary. Any view that draws lifelines carries it.
+A key under each sheet, after a hairline: 20px line samples in each map color, the wash, and the dashed seen mark, each with its meaning in 13px ink-secondary. Any view that draws lifelines carries it.
 
 ### Sheet rows
 Lists that are not drawn in time (companies, the sources in Settings) are rows between hairlines: the name in weight 500 in the 360px title column, anything beside it from the time edge, quiet facts and counts at the right in 14px ink-secondary. A company row's kommune, from the time edge, is contour map lettering: a place on the map. A whole-row button is at least 52px and takes the wash on hover. On narrow the beside-facts drop to a subline. An expired item's name drops to ink-secondary, so it never reads as active.
@@ -341,7 +341,7 @@ A failure is a sentence, never a box: a 16px warning mark in danger, the message
 - **Focus:** 2px solid lake outline, 2px offset, on every focusable element via `:focus-visible`; shadcn controls draw the same lake as a 3px ring.
 - **Selection:** `select` fill (lake at 18%, 25% in dark) with ink text. Caret and native `accent-color` are lake.
 - **Scrollbar:** strong-hairline thumb on paper track.
-- **Links:** inherit colour, 1px underline in strong hairline at 3px offset, underline goes to currentColor on hover; title and name links are un-underlined until hover.
+- **Links:** inherit color, 1px underline in strong hairline at 3px offset, underline goes to currentColor on hover; title and name links are un-underlined until hover.
 
 ### Icons
 16px stroke icons (1.75 stroke, round caps and joins, currentColor), inline SVG, always beside a word or with an accessible label. The raven is the only filled mark, per the brand rules.
@@ -350,20 +350,20 @@ A failure is a sentence, never a box: a 16px warning mark in danger, the message
 
 ### Do:
 - **Do** separate sections and rows with 1px `rule` hairlines and nothing else.
-- **Do** give each map colour exactly one job: contour for time and map lettering, forest for new, lake for applied and focus, rust for closing within 7 days.
-- **Do** pair every coloured state with a word, figure or line style, and carry the legend wherever lifelines are drawn.
+- **Do** give each map color exactly one job: contour for time and map lettering, forest for new, lake for applied and focus, rust for closing within 7 days.
+- **Do** pair every colored state with a word, figure or line style, and carry the legend wherever lifelines are drawn.
 - **Do** align content to the one 48px edge and anything drawn in time to the 360px time edge.
 - **Do** set dates, counts and scale figures in tabular figures.
 - **Do** keep row actions revealed on hover and focus-within, and always visible when `hover: none`.
 - **Do** self-host Hanken Grotesk in the shipped app; it runs offline.
-- **Do** honour `prefers-reduced-motion` by removing the seen-mark slide and fades.
+- **Do** honor `prefers-reduced-motion` by removing the seen-mark slide and fades.
 
 ### Don't:
 - **Don't** build cards, KPI tiles or bordered/filled content panels; the dashboard is one sheet.
-- **Don't** render needs-action or any alert as a filled callout or a box with a coloured side stripe; it is a sentence between hairlines.
+- **Don't** render needs-action or any alert as a filled callout or a box with a colored side stripe; it is a sentence between hairlines.
 - **Don't** use tracked uppercase for kickers, eyebrows, buttons or status labels; it is map lettering for months and kommuner only.
 - **Don't** synthesize small caps.
 - **Don't** put a shadow on anything in the page flow; shadow is for floating layers only.
-- **Don't** use neon or glowing saturated hues on the dark theme; it is a night map of the same colours.
-- **Don't** use a map colour for decoration or a second meaning.
+- **Don't** use neon or glowing saturated hues on the dark theme; it is a night map of the same colors.
+- **Don't** use a map color for decoration or a second meaning.
 - **Don't** load fonts from a CDN in the shipped app.
